@@ -1,0 +1,30 @@
+MongoDB es un sistema de base de datos NoSQL orientado a documentos.
+Tras la extracción de la data mediante la API de Facebook conectada desde R, los procesos de transformación y carga de los datos en MongoDB finalizará con la creación de un repositorio de la información obtenida de las páginas seleccionadas y sometidas a scraping para su posterior consulta.
+Para conectar con MongoDB necesitaremos un script que lo conecte con R y montar un servidor que soporte el almacenamiento de datos provenientes de R. 
+Una vez creada la API de Facebook e instalados los paquetes de Rfacebook, valoraremos cuánto uso de memoria requiere nuestra aplicación. Para ello, analizaremos un ejemplo de información que nos dará R en forma de .json, y comprobaremos cuánta información podemos sacar de la API de Facebook. 
+En nuestro desarrollo, después de analizar las condiciones del proyecto, decidimos utilizar un servidor en local y otro en cloud con Amazon Web Services (AWS).
+Amazon Web Services cuenta con un servicio gratuito y múltiples ventajas frente al resto. En nuestro caso, la experiencia de varios integrantes de nuestro equipo en montaje de AWS  influyó en la toma de esta decisión.
+Instalación de MongoDB local
+Desde https://www.mongodb.com/download-center nos descargaremos el instalador correspondiente a nuestro sistema operativo, siguiendo los pasos de instalación. Una vez descargado e instalado, añadiremos la ruta del ejecutable de MongoDB al PATH (variable de sistema). En el directorio raíz crearemos la carpeta /data/db donde se almacenarán los datos por defecto. Una vez creadas las carpetas y con el PATH correcto, iniciaremos MongoDB en consola con el comando ‘mongod‘ .
+Crear un servidor con Amazon Web Services con Windows/Ubuntu.
+Nos crearemos primero una cuenta en Amazon Web Services (AWS). Al terminar el registro, tendremos que esperar un día para obtener la verificación y poder operar con la cuenta. Elegiremos la opción gratuita que está marcada como Oregon (US west) por defecto.
+Después de obtener la verificación, necesitaremos crear las instancias para, finalmente, cargar el servidor y tenerlo operativo. Buscaremos, si existiese, alguna AMI (instancia preconfigurada) para MongoDB.
+Entre las opciones que ofrece AWS, elegimos una AMI de Mongo para Ubuntu, ya que trabajando en un terminal con Linux podemos configurar y controlar de forma completa el servidor. Instalamos la AMI y creamos una instancia (espacio de memoria personal en la cuenta de AWS). Una vez la instancia está corriendo, le damos una Key Pair (clave de seguridad concreta para esa instancia).
+En el caso de que no tengamos la Key Pair generada, nos iremos a la pestaña EC2 y haremos clic en generar Key Pair en la región. No será necesario cambiar ningún filtro, utilizaremos las características por defecto, haremos clic en CONFIRMAR y ya podremos encriptar nuestras instancias. 
+La creación de la Key Pair generará un archivo .pem, que guardaremos para utilizarlo más adelante. Esta será nuestra clave identificativa de seguridad. Mientras la instancia está corriendo, le introducimos la Key Pair para terminar la configuración en nuestro terminal y así tener un acceso seguro al servidor.
+
+**Configuración servidor/Putty** 
+Partiendo de la instancia anterior, seguiremos los pasos de instalación del Putty en nuestro terminal. Después de instalar el Putty, volveremos a AWS para obtener el ID de la instancia creada y nos mostrará una ventana con el código
+Para transformar nuestra Key Pair ejecutaremos el PUTTYgen, seleccionaremos RSA como tipo, cargaremos nuestros archivos .pem creados anteriormente y guardaremos la clave transformada como clave privada en un archivo .ppk.
+Después de obtener nuestra Key transformada ejecutaremos Putty, nos dirigiremos a la pestaña Category Panel y seleccionaremos Session, que nos dará el hostname y la conexión por defecto.
+Del mismo modo, para conectar con el servidor local nos dirigiremos a la pestaña de Category Panel, seleccionaremos Connection eligiendo SSH y modo Auth. Se abrirá una ventana que nos pedirá seleccionar y abrir el archivo alojado en nuestro ordenador (Keypair. ppk). Se volverá a abrir otra ventana con una advertencia, que confirmaremos siempre con el botón YES. En este momento ya tendríamos configurado nuestro servidor, que guardaremos para iniciar futuras sesiones.
+
+**Instalación de Robomongo**
+Robomongo es una herramienta que nos da una interfaz de usuario para MongoDB y nos permitirá tener acceso de una forma más visual y clara a nuestros servidores, tanto local como en cloud. Para crear una nueva conexión haremos clic en Create, añadiremos como dirección la correspondiente (localhost u otra) y como puerto el 27017.
+
+**Carga y consultas a Mongodb**
+Para conectar con R y consultar la base de datos de mongoDB instalaremos rmongodb a partir de un repositorio en Github, cargando previamente la librería devtools. La conexión y consulta de nuestra base de datos de mongoDB será necesaria en diferentes momentos.
+Al introducir una URL de una página de Facebook, consultaremos primero si en la base de datos de mongoDB ya existe algún registro cuyo ID coincida con el de la url introducida, así como si la fecha de actualización corresponde con la fecha actual.
+Si existe el registro y la fecha de actualización corresponde con la fecha actual procederemos a extraer la información de la base de datos sin consultar con Facebook. Por el contrario, si no existe un documento asociado a esa URL, o si la fecha de actualización no coincide con la actual, procederemos a solicitar la información a Facebook y la guardaremos en el formato correspondiente en nuestra base de datos. 
+Así mismo, hemos implementado con éxito en la herramienta de consulta, el borrado de registros de la base de datos introduciendo el ID o la URL de la página de Facebook en cuestión. Si existe en la base de datos, será borrado; en caso de no existir, aparecerá un mensaje indicando la no existencia de la página en nuestra base de datos.
+Si consultamos nuestra base de datos con Robomongo y desplegamos uno de los documentos podemos observar cada uno de los campos de datos.
