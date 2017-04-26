@@ -1,4 +1,4 @@
-# Esquema o diagrama de bloques de los módulos que componen el proyecto y las tecnologías empleadas en cada uno.
+**Esquema o diagrama de bloques de los módulos que componen el proyecto y las tecnologías empleadas en cada uno.**
 
 
 Extracción de los datos
