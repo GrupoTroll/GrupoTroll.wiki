@@ -2,7 +2,7 @@
 Para la construcción de las gráficas a partir de la data extraída en R utilizaremos el paquete de ggplot2, ya que admite objetos de clase Data.Frame y nos permitirá dibujar gráficas más dinámicas y gestión de leyendas visualmente más atractivas.
 En nuestro desarrollo, hemos utilizado otras librerías para dar formato a los objetos de clase Data.Frame como reshape2 y sqldf. La librería reshape2 permite modificar su formato y preparar la data para ser tratada con la librería ggplot2. La librería sqldf permite modificar de forma sencilla Data.Frames dentro de R introduciendo sentencias SELECT optimizando el código.
 
-**Gráficas **
+**Gráficas**
 
 Las gráficas realizadas son:
 
