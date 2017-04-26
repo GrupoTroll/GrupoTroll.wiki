@@ -4,3 +4,7 @@ El proyecto realizado cumple su misión a través de una herramienta de consulta
 ¿Qué queremos conseguir con el proyecto?
 Detectar posibles influencers en Facebook que permitan desarrollar futuras campañas u otras acciones de marketing más eficientes dirigidas a un público determinado. 
 
+## ¿Cómo detectamos a esos potenciales influencers?
+
+Nos valdremos del programa R para determinar las páginas o cuentas con más difusión por categoría elegida. La conexión de Facebook con R nos permitirá extraer y tratar toda la información, brindando la oportunidad de detectar aquellas páginas que sean candidatas en función de la información recopilada por el programa.
+
