@@ -1,8 +1,4 @@
-# Welcome to the GrupoTroll wiki!
-
-
-
-## OBJETIVO DEL PROYECTO
+# OBJETIVO DEL PROYECTO
 Construcción de un CRM de potenciales influencers a partir de la información recopilada de páginas o cuentas de Facebook, permitiendo al cliente establecer su estrategia a seguir para alcanzar a su público objetivo.
 El proyecto realizado cumple su misión a través de una herramienta de consulta que permite recopilar datos de perfiles de usuarios o páginas de Facebook. Esta herramienta es muy útil para encontrar posibles clientes interesados en un producto, marca o tema. Nuestra información será tratada previamente con el programa R, y volcada, posteriormente, en una base de datos en MongoDB.
 ¿Qué queremos conseguir con el proyecto?
